@@ -190,28 +190,129 @@
    url       : 作品のURL
                ・Xの投稿URL（x.com/…/status/…）なら、投稿がページ内に埋め込み表示されます
                ・それ以外（カクヨム、TALES、note など）は「作品を読む」ボタンになります
+   linkLabel : url のボタンの文字（例："公式ページ"。無ければ "" で、掲載先に合わせて自動）
    resultUrl : 関連ページのURL（無ければ ""）
-   ※ 下の2件は書き方の見本です。実際の作品に書き換えるか、削除してください。
    ========================================================= */
 const WORKS = [
   {
-    title: "（見本）Xに投稿したAIアート",
-    category: "AIアート",
+    title: "REST グループ展『あけまして、届きました。』展2027",
+    category: "展示",
     award: "",
-    contest: "金線画シリーズ",
-    date: "2026-11-30",
+    contest: "会場：AIアートギャラリーREST（大阪・中津）",
+    date: "2027-01",
     summary: "",
-    url: "https://x.com/doraneko840/status/0000000000000000000",
+    url: "https://note.com/placewithbooks/n/n5a8cec9e28df",
+    linkLabel: "公式ページ",
     resultUrl: ""
   },
   {
-    title: "（見本）小説・短歌の場合",
-    category: "小説",
+    title: "REST グループ展『夜の気配』",
+    category: "展示",
     award: "",
-    contest: "連載中",
-    date: "2026-09-01",
-    summary: "作品の概要を2〜3行で。\n改行したいところには ＼n を入れます。",
-    url: "https://kakuyomu.jp/users/Doraneko840",
+    contest: "会場：AIアートギャラリーREST（大阪・中津）",
+    date: "2026-11",
+    summary: "",
+    url: "https://note.com/placewithbooks/n/n35173d1f293c",
+    linkLabel: "公式ページ",
+    resultUrl: ""
+  },
+  {
+    title: "PEACE CARD 2026 関西展 奈良",
+    category: "展示",
+    award: "",
+    contest: "会場：ギャラリーまつもり（奈良市橋本町31-2F）",
+    date: "2026-11",
+    summary: "",
+    url: "https://peacecard-kansai.blogspot.com/2026/08/peace-card-2026.html",
+    linkLabel: "公式ページ",
+    resultUrl: ""
+  },
+  {
+    title: "KAGAWA AI ART FESTIVAL 2026",
+    category: "展示",
+    award: "",
+    contest: "会場：高松市美術館",
+    date: "2026-10",
+    summary: "",
+    url: "https://kagawa-ai-art-2026.chiganakamura.chatgpt.site/",
+    linkLabel: "公式ページ",
+    resultUrl: ""
+  },
+  {
+    title: "REST グループ展『平成をAIは知らない』",
+    category: "展示",
+    award: "",
+    contest: "会場：AIアートギャラリーREST（大阪・中津）",
+    date: "2026-10",
+    summary: "",
+    url: "https://note.com/placewithbooks/n/ne8d738d9968a",
+    linkLabel: "公式ページ",
+    resultUrl: ""
+  },
+  {
+    title: "REST グループ展『京都、まだ見ぬ物語』",
+    category: "展示",
+    award: "",
+    contest: "会場：AIアートギャラリーREST（大阪・中津）",
+    date: "2026-09",
+    summary: "",
+    url: "https://note.com/placewithbooks/n/n6bd2e5f4ad47",
+    linkLabel: "公式ページ",
+    resultUrl: ""
+  },
+  {
+    title: "WALL Art Gallery",
+    category: "展示",
+    award: "",
+    contest: "会場：コンセントカフェ（大阪・本町）",
+    date: "2026-08",
+    summary: "",
+    url: "https://wall-art-gallery-2026.neneneai.chatgpt.site/archive#wallart",
+    linkLabel: "公式ページ",
+    resultUrl: ""
+  },
+  {
+    title: "REST グループ展『バーチャルワールド｜もうひとつの現実』",
+    category: "展示",
+    award: "",
+    contest: "会場：AIアートギャラリーREST（大阪・中津）",
+    date: "2026-07",
+    summary: "",
+    url: "https://note.com/placewithbooks/n/n433ff834be97",
+    linkLabel: "公式ページ",
+    resultUrl: ""
+  },
+  {
+    title: "REST グループ展『花と雨のあいだで』",
+    category: "展示",
+    award: "",
+    contest: "会場：AIアートギャラリーREST（大阪・中津）",
+    date: "2026-06",
+    summary: "",
+    url: "https://note.com/placewithbooks/n/n57dd61248b80",
+    linkLabel: "公式ページ",
+    resultUrl: ""
+  },
+  {
+    title: "REST グループ展「3月の魔法」",
+    category: "展示",
+    award: "",
+    contest: "会場：AIアートギャラリーREST（大阪・中津）",
+    date: "2026-03",
+    summary: "",
+    url: "https://note.com/placewithbooks/n/nb5b218344c05",
+    linkLabel: "公式ページ",
+    resultUrl: ""
+  },
+  {
+    title: "REST グループ展「LOVE LETTERS」",
+    category: "展示",
+    award: "",
+    contest: "会場：AIアートギャラリーREST（大阪・中津）",
+    date: "2026-02",
+    summary: "",
+    url: "https://note.com/placewithbooks/n/n277c7ed769d1",
+    linkLabel: "公式ページ",
     resultUrl: ""
   },
 ];
@@ -253,8 +354,12 @@ const WORKS = [
     d.append(el('b', null, num), el('span', null, label));
     stats.appendChild(d);
   };
-  addStat(works.length, '作品');
-  cats.forEach(c => addStat(works.filter(w => w.category === c).length, c));
+  // ジャンルが1つだけなら、そのジャンル名で合計だけを出す
+  if (cats.length === 1) addStat(works.length, cats[0]);
+  else {
+    addStat(works.length, '作品');
+    cats.forEach(c => addStat(works.filter(w => w.category === c).length, c));
+  }
 
   // 絞り込み
   let current = 'すべて';
@@ -300,7 +405,7 @@ const WORKS = [
 
     const actions = el('div', 'actions');
     if (w.url) {
-      const a = el('a', 'btn', siteName(w.url) + ' ›');
+      const a = el('a', 'btn', (w.linkLabel || siteName(w.url)) + ' ›');
       a.href = w.url; a.target = '_blank'; a.rel = 'noopener';
       actions.appendChild(a);
     }
